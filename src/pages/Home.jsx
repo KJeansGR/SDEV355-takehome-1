@@ -1,6 +1,7 @@
 import Summary from '../components/Summary.jsx';
 import { useState } from 'react';
 import AppsContainer from '../components/AppsContainer';
+import { Link } from 'react-router-dom';
 
 
 export default function Home() {
@@ -13,7 +14,10 @@ export default function Home() {
 
             <Summary/>
 
-            <h2>Applications</h2>
+            <div style={{display: "flex", justifyContent:"space-between", alignItems: "center"}}>
+                <h2>Applications</h2>
+                <Link to={"/applications/new"}><button className='btn btn-primary'> Add application</button></Link>
+            </div>
 
             <div className="filters">
                 <button className= {`chip ${tagFilter.includes("all") ? "active" :""}`}  

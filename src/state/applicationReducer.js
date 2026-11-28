@@ -8,48 +8,34 @@ export const initialState = {
 //     error: false
 // }
 
+// This reducer mainly manages the many state variations of the applications object/collection
 export function applicationReducer(state, action){
     
     switch(action.type){
-        case "fetch" :
-
-            if(localStorage.getItem('applications')){
-                console.log("fetched Local storage");
-                return {...state, 
-                    applications: JSON.parse(localStorage.getItem('applications'))
-                }
+        case "fetch" :{
+            return {...state, 
+                applications: action.applications 
             }
-            else{
-                console.log("initial fetch");
-                localStorage.setItem('applications', JSON.stringify(action.applications))
-                return {...state, 
-                    applications: action.applications 
-                }
-            }
-
-        case "applicationDeleted":
-            // localStorage.clear()
-            
+        }
+        case "applicationDeleted":{
             const appsU = state.applications.filter((app) => String(app.id) !== String(action.id))
             console.log("Item deleted!")
-            localStorage.setItem('applications', JSON.stringify(appsU));
-            console.log("Local Storage updated!")
-
             return {
                 ...state,
                 applications: appsU
             }
-        case "applicationEdited":
+        }
+        case "applicationEdited":{
+            const applications = state.applications.map((app) =>
+                String(app.id) === String(action.id)
+                    ? { ...app, ...action.formData }
+                    : app
+            );
             return {
                 ...state,
-               applications: state.applications.find((app) =>{
-                    if(String(app.id) == String(action.id)){
-                        app = action.app;
-                        return true;
-                    }
-                    return false;
-               }), 
-            }
+                applications,
+            };
+        }
         default:
         throw new Error(`Unknown action: ${action.type}`);
     }
