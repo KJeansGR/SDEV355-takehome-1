@@ -18,15 +18,8 @@ import Badge from './Badge.jsx';
  *
  * @returns {JSX.Element} A card displaying the application's information.
  */
-function ApplicationCard({
-    id,
-    role,
-    company,
-    appliedOn,
-    source,
-    notes,
-    status
-    }){
+function ApplicationCard({ id, role, company, appliedOn, source, notes, status }){
+    
     return(
 
         <Link to={`/applications/${id}`} className="application-link" >

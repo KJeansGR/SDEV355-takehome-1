@@ -79,6 +79,7 @@ a {
 }
 
 .site-header nav a:hover {
+	cursor: pointer;
 	color: var(--ink);
 }
 

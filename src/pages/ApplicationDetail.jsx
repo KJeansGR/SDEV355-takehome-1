@@ -12,7 +12,7 @@ export default function ApplicationDetail() {
 
     const targetApp = applications.find(a => a.id == id);
 
-    console.count("ApplicationDetail render");
+    // console.count("ApplicationDetail render");
 
     // Wait until applications have loaded
     if (loading) {

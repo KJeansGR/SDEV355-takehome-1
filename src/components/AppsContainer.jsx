@@ -2,13 +2,10 @@ import { useAppContext } from "../context/ApplicationProvider";
 import ApplicationCard from "./ApplicationCard";
 
 
-
-
 /*helper function to sort the applications object by the "Newest" */ 
 function byNewest(a, b) {
   return b.appliedOn.localeCompare(a.appliedOn);
 }
-
 
 /*
 This function is the outer container element for all of the application cards .

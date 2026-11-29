@@ -1,6 +1,6 @@
 import { useEffect,useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams,useLocation } from "react-router-dom";
 import { useAppContext } from "../context/ApplicationProvider";
 
 const initialApplication = {
@@ -16,9 +16,11 @@ const initialApplication = {
 
 export default function ApplicationForm() {
     const params = useParams(); // grabs all exprected path params in the url and puts them into an object. Does not grab any query params
+    const location = useLocation();
+
 	const { register, handleSubmit, formState:{errors}, reset } = useForm({ defaultValues: initialApplication });
     const {dispatch,applications} = useAppContext();
-    
+
     const isEdit = params.id != null; //if params.id isnt null that means this is an edit application not new
     const id = isEdit ? params.id : null;
 
@@ -28,22 +30,24 @@ export default function ApplicationForm() {
         console.log("Application could not be submitted");
 	};
 
-    useEffect(()=>{
-
+    //resets the form when the programs URL/location changes, maybe jank
+    useEffect(() => {
         if(params.id){
             //set form values for the application value     
-            
 
             const applicationToEdit = applications.find((app)=> app.id === id);  
-            console.log(`application: `, applicationToEdit, `App id: `,  params.id);
             reset(applicationToEdit);
         }
-    }, []);
+        else{
+            reset(initialApplication);
+        }
+    }, [location]);
 
 	return (
         <div className="container">
         
-        <Link className="back-link " to={"/"}> {"<- cancel"} </Link>
+            <Link className="back-link " to={"/"}> {"<- cancel"} </Link>
+            
             <div className=" panel">
             
                 <h1>{isEdit ? `Edit Application` : `Add New Application`}</h1>
@@ -102,7 +106,8 @@ export default function ApplicationForm() {
 
                     <div className="" style={{display: "flex", gap: ".5rem"}}>
                         <button className="btn-primary btn" type="submit" > Submit application </button>
-                        <button className="btn" type="submit" > cancel </button>
+                        <Link className="btn " to={`/`} > cancel </Link>
+                        
                     </div>
 
                 </form>
