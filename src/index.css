@@ -243,6 +243,9 @@ a {
 	padding: 3px 10px;
 	border-radius: 999px;
 	white-space: nowrap;
+	
+	animation: headerText infinite 5s linear;
+
 }
 
 .badge-applied {
@@ -313,7 +316,18 @@ a {
 .detail-grid dd {
 	margin: 0;
 }
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
 
+.detail-company {
+    color: var(--ink-dim);
+    font-size: 14px;
+    margin-top: 4px;
+}
 /* ── forms ─────────────────────────────────────────────────────────────── */
 
 .field {
@@ -440,4 +454,31 @@ a {
 .back-link {
 	font-size: 14px;
 	text-decoration: none;
+}
+
+.header-text{
+	text-decoration: none;
+	animation: headerText infinite 4.5s linear;
+}
+@keyframes headerText {
+  0% {
+    color: #d8f3dc; /* Soft Mint */
+    text-shadow: 0 2px 4px rgba(45, 106, 79, 0.2);
+  }
+  25% {
+    color: #b7e4c7; /* Pastel Celadon */
+    text-shadow: 0 4px 8px rgba(45, 106, 79, 0.25);
+  }
+  50% {
+    color: #95d5b2; /* Sage Green */
+    text-shadow: 0 6px 12px rgba(27, 67, 50, 0.3);
+  }
+  75% {
+    color: #74c69d; /* Meadow Pastel */
+    text-shadow: 0 4px 8px rgba(45, 106, 79, 0.25);
+  }
+  100% {
+    color: #d8f3dc; /* Loops back smoothly to Soft Mint */
+    text-shadow: 0 2px 4px rgba(45, 106, 79, 0.2);
+  }
 }

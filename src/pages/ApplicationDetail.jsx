@@ -37,54 +37,62 @@ export default function ApplicationDetail() {
         }
     };
 	return (
-        <>
-        <h1>Application Detail</h1>
-        <div className="job-card" >
-            <div>
-                <div>
-                    <h2>{targetApp.role}</h2>
-                    <h3>{targetApp.company}</h3>
-                </div>
+    <main className="container">
+            <h1>More Info</h1>
 
-                <br/>
-                <div className="">
-                    {`Applied ${targetApp.appliedOn}`}
-                </div>
-                {targetApp.source &&
-                <div className="">
-                    Source {targetApp.source}
-                </div>
-                }
-
-                {targetApp.url &&
-                    <div className="">
-                        Posting <a target="_blank" href={targetApp.url}>{targetApp.url}</a>
+            <div className="panel">
+                <div className="detail-header">
+                    <div>
+                        <h2>{targetApp.role}</h2>
+                        <div className="detail-company">
+                            {targetApp.company}
+                        </div>
                     </div>
-                }
 
-                {targetApp.notes &&
-                    <div className="">
-                    Notes  {targetApp.notes}
-                    </div>
-                }
+                    <Badge status={targetApp.status} />
+                </div>
 
-                <div style={{ display:"flex", gap:".5rem"}}>
-                    
-                    <Link to={`/applications/${targetApp.id}/edit`}>
-                        <button className="btn-primary btn">Edit</button>
+                <dl className="detail-grid">
+                    <dt>Applied</dt>
+                    <dd>{targetApp.appliedOn}</dd>
+
+                    {targetApp.source && (
+                        <>
+                            <dt>Source</dt>
+                            <dd>{targetApp.source}</dd>
+                        </>
+                    )}
+
+                    {targetApp.url && (
+                        <>
+                            <dt>Posting</dt>
+                            <dd>
+                                <a href={targetApp.url} target="_blank" rel="noopener noreferrer" >
+                                    {targetApp.url}
+                                </a>
+                            </dd>
+                        </>
+                    )}
+
+                    {targetApp.notes && (
+                        <>
+                            <dt>Notes</dt>
+                            <dd>{targetApp.notes}</dd>
+                        </>
+                    )}
+                </dl>
+
+                <div className="actions">
+                    <Link className="btn btn-primary" to={`/applications/${targetApp.id}/edit`} >
+                        Edit
                     </Link>
-                    <button className="btn btn-danger" onClick={handleDelete}>Delete</button>
 
+                    <button className="btn btn-danger" onClick={handleDelete} >
+                        Delete
+                    </button>
                 </div>
             </div>
-
-            <div style={{ display:"flex", flexDirection:"column", alignItems:"center"}}>
-                <div><Badge status ={targetApp.status} /></div>
-                <Link className="" to={"/"}><button className='btn btn-primary'>back to HomePage</button></Link>
-            </div>
-
-        </div>
-
-        </>
+        </main>
 	);
 }
+

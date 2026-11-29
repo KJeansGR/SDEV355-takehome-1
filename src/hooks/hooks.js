@@ -21,7 +21,6 @@ export function useApplications() {
       try {
 
         const data = JSON.parse(storedApplications)
-        console.log(data);
 
         if(!Array.isArray(data)){
           throw new Error("Invalid stored applications");

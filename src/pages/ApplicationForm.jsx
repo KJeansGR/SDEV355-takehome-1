@@ -15,76 +15,58 @@ const initialApplication = {
 };
 
 export default function ApplicationForm() {
-    const params = useParams();
-    const[formErrors, setFormErrors] = useState({company: false, role: true, dateFormat: true});
-	const { register, handleSubmit, reset } = useForm({ defaultValues: initialApplication });
+    const params = useParams(); // grabs all exprected path params in the url and puts them into an object. Does not grab any query params
+	const { register, handleSubmit, formState:{errors}, reset } = useForm({ defaultValues: initialApplication });
     const {dispatch,applications} = useAppContext();
+    
+    const isEdit = params.id != null; //if params.id isnt null that means this is an edit application not new
+    const id = isEdit ? params.id : null;
 
-	function onSubmit(formData){
+	function onSubmit(){
+        console.log("Application submitted succesfully");
 
-        //const validateCompany = formData.company !== "";
-        // const validateRole = formData.role !== "";
-        // const validateDateFormat = formData?.appliedOn.year < new Date().getFullYear();
-        
-        const isEdit = params.id != null;
-        const id = params.id;
-        //setFormErrors({company: validateCompany, role: validateRole, dateFormat: validateDateFormat});
-        
-
-        if(formErrors.company){
-            if(isEdit){
-                dispatch({type: "applicationEdited", id, formData});
-            }
-            else{
-                formData.id = crypto.randomUUID();
-                dispatch({type: "applicationAdded", formData});
-            }
-            console.log("Application submitted:", formData);
-            reset();
-        }
-        else
         console.log("Application could not be submitted");
 	};
-    function handleError(error){
-        console.log("error" + error)
-    }
+
     useEffect(()=>{
+
         if(params.id){
-            //set form values for the application value       
-            console.log(params.id);
+            //set form values for the application value     
+            
+
+            const applicationToEdit = applications.find((app)=> app.id === id);  
+            console.log(`application: `, applicationToEdit, `App id: `,  params.id);
+            reset(applicationToEdit);
         }
     }, []);
+
 	return (
         <div className="container">
         
         <Link className="back-link " to={"/"}> {"<- cancel"} </Link>
             <div className=" panel">
-                <h1>Application Form</h1>
+            
+                <h1>{isEdit ? `Edit Application` : `Add New Application`}</h1>
+                
+                <form className="form-row" onSubmit={handleSubmit(onSubmit)}>
 
-                <form className="form-row" onSubmit={handleSubmit(onSubmit)} onError={handleError}>
-
-                    <div className={` field ${!formErrors.company ? "invalid" : ""}`}>
+                    <div className={` field ${errors.company ? "invalid" : ""}`}>
                         <label className="form-label" htmlFor="company"> Company </label>
                         <input 
                             id="company" 
-                            {...register("company", {
-                                onChange: (e) => {
-                                    const value = e.target.value;
-
-                                    setFormErrors((prevErrors) => ({
-                                        ...prevErrors,
-                                        company: value.trim().length !== 0,
-                                    }));
-                                }
-                            })}
+                            {...register("company", {required: true})}
                         />
-                        {!formErrors.company && <span className="message">company required</span>}
+                        {errors.company && <span className="message">company required</span>}
                     </div>
 
                     
-                    <div className="field">
+                    <div className={` field ${errors.role ? "invalid" : ""}`}>
                         <label className="form-label" htmlFor="role"> Role </label>
-                        <input id="role" {...register("role", {required: true})} />
+                        <input 
+                            id="role" 
+                            {...register("role", {required: true})} 
+                        />
+                        {errors.role && <span className="message">role required</span>}
                     </div>
 
                     <div className="field">
@@ -104,7 +86,12 @@ export default function ApplicationForm() {
                     
                     <div className="field">
                         <label className="form-label" htmlFor="url"> Posting URL </label>
-                        <input id="url" type="url" {...register("url")} />
+                        <input id="url" 
+                            type="url" 
+                            {...register("url",{ required:"URL must start with http:// or https://"})} 
+                        />
+                        {errors.url && <span className="message">{errors.url.message}</span>}
+
                     </div>
 
 
