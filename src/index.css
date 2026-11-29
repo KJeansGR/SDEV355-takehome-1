@@ -229,9 +229,8 @@ a {
     outline-offset: 3px;
 }
 .application-link:hover {
-	opacity: 85%;
-	border-bottom: 1px solid rgb(148, 148, 148);
-	border-radius: var(--radius);
+	filter: brightness(1.5) 
+			drop-shadow(5px 5px var(--offer));
 }
 
 /* ── badges ────────────────────────────────────────────────────────────── */

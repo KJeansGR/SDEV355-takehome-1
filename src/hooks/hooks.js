@@ -14,6 +14,28 @@ export function useApplications() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+
+    // check to see if localStorage already has a value for applications
+    const storedApplications = localStorage.getItem("applications");
+    if(storedApplications !== null){
+      try {
+
+        const data = JSON.parse(storedApplications)
+        console.log(data);
+
+        if(!Array.isArray(data)){
+          throw new Error("Invalid stored applications");
+        }
+
+        setApplications(data);
+        setLoading(false);
+        return;
+      } catch (error) {
+          console.log(error);
+
+      }
+    }
+
     const controller = new AbortController();
 
     async function loadApplications() {
@@ -39,7 +61,9 @@ export function useApplications() {
           setLoading(false);
         }
       }
+      
     }
+
 
     const timer = setTimeout(() => {
         loadApplications();

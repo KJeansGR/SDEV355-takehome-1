@@ -4,7 +4,8 @@ import { Link, useParams } from "react-router-dom";
 import { useAppContext } from "../context/ApplicationProvider";
 
 const initialApplication = {
-	company: "hello",
+	id:"",
+    company: "",
 	role: "",
 	status: "",
 	appliedOn: "",
@@ -15,13 +16,13 @@ const initialApplication = {
 
 export default function ApplicationForm() {
     const params = useParams();
-    const[formErrors, setFormErrors] = useState({company: true, role: true, dateFormat: true});
-	const {register, handleSubmit, reset} = useForm(initialApplication);
-    const {dispatch} = useAppContext();
+    const[formErrors, setFormErrors] = useState({company: false, role: true, dateFormat: true});
+	const { register, handleSubmit, reset } = useForm({ defaultValues: initialApplication });
+    const {dispatch,applications} = useAppContext();
 
 	function onSubmit(formData){
 
-        const validateCompany = formData.company !== "";
+        //const validateCompany = formData.company !== "";
         // const validateRole = formData.role !== "";
         // const validateDateFormat = formData?.appliedOn.year < new Date().getFullYear();
         
@@ -30,19 +31,23 @@ export default function ApplicationForm() {
         //setFormErrors({company: validateCompany, role: validateRole, dateFormat: validateDateFormat});
         
 
-        if(true){
-
+        if(formErrors.company){
             if(isEdit){
                 dispatch({type: "applicationEdited", id, formData});
             }
-
+            else{
+                formData.id = crypto.randomUUID();
+                dispatch({type: "applicationAdded", formData});
+            }
             console.log("Application submitted:", formData);
             reset();
         }
         else
         console.log("Application could not be submitted");
 	};
-
+    function handleError(error){
+        console.log("error" + error)
+    }
     useEffect(()=>{
         if(params.id){
             //set form values for the application value       
@@ -56,13 +61,22 @@ export default function ApplicationForm() {
             <div className=" panel">
                 <h1>Application Form</h1>
 
-                <form className="form-row" onSubmit={handleSubmit(onSubmit)}>
+                <form className="form-row" onSubmit={handleSubmit(onSubmit)} onError={handleError}>
 
                     <div className={` field ${!formErrors.company ? "invalid" : ""}`}>
                         <label className="form-label" htmlFor="company"> Company </label>
                         <input 
                             id="company" 
-                            {...register("company")}
+                            {...register("company", {
+                                onChange: (e) => {
+                                    const value = e.target.value;
+
+                                    setFormErrors((prevErrors) => ({
+                                        ...prevErrors,
+                                        company: value.trim().length !== 0,
+                                    }));
+                                }
+                            })}
                         />
                         {!formErrors.company && <span className="message">company required</span>}
                     </div>
@@ -70,7 +84,7 @@ export default function ApplicationForm() {
                     
                     <div className="field">
                         <label className="form-label" htmlFor="role"> Role </label>
-                        <input id="role" {...register("role")} />
+                        <input id="role" {...register("role", {required: true})} />
                     </div>
 
                     <div className="field">

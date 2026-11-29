@@ -12,17 +12,17 @@ export function ApplicationProvider({children}){
     if (!loading && !error) {
         dispatch({ type: "fetch", applications: initialApps });
     }
-    }, [initialApps]);
+    }, [initialApps, loading, error]);
 
     useEffect(()=>{
-        localStorage.setItem('applications', JSON.stringify(state.applications))
+        localStorage.setItem('applications', JSON.stringify(state.applications));
     },[state.applications]);
 
     return(
         <appContext.Provider value={{
-            loading: loading,
-            error: error,
-            dispatch: dispatch,
+            loading,
+            error,
+            dispatch,
             applications: state.applications
         }}>
             {children}
