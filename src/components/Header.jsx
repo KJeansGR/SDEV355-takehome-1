@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom"; // navlinks are cool, they track active state automatically which is good for styling!
+import { Link, NavLink } from "react-router-dom"; // navlinks are cool, they track active state automatically which is good for styling!
 
 /*Separated header componant that can be shared between pages */
 function Header(){
@@ -7,9 +7,11 @@ function Header(){
         <header className="site-header">
             <div className="container">
 
-                <h1 className="header-text">
-                    Job Application Tracker
-                </h1>
+                <Link className="back-link " to={("/")}>
+                    <h1 className="header-text">
+                        Job Application Tracker
+                    </h1>
+                </Link>
 
                 <nav>
                     <NavLink to="/" >

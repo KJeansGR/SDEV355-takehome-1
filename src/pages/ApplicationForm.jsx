@@ -1,9 +1,9 @@
-import { useEffect,useState } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useParams,useLocation } from "react-router-dom";
 import { useAppContext } from "../context/ApplicationProvider";
 
-const initialApplication = {
+const defaultApplication = {
 	id:"",
     company: "",
 	role: "",
@@ -18,28 +18,33 @@ export default function ApplicationForm() {
     const params = useParams(); // grabs all exprected path params in the url and puts them into an object. Does not grab any query params
     const location = useLocation();
 
-	const { register, handleSubmit, formState:{errors}, reset } = useForm({ defaultValues: initialApplication });
-    const {dispatch,applications} = useAppContext();
+	const { register, handleSubmit, formState:{errors, isDirty}, reset } = useForm({ defaultValues: defaultApplication });
+    const {dispatch, applications} = useAppContext();
 
     const isEdit = params.id != null; //if params.id isnt null that means this is an edit application not new
     const id = isEdit ? params.id : null;
 
-	function onSubmit(){
+	function onSubmit(formData){
+        if(isEdit){
+            dispatch({type:"applicationEdited", formData: formData, id: id});
+        }
+        else{
+            const formDataU = {...formData, id: crypto.randomUUID()}
+            dispatch({type:"applicationAdded", formData: formDataU});
+        }
         console.log("Application submitted succesfully");
-
-        console.log("Application could not be submitted");
+        reset(defaultApplication);
 	};
 
     //resets the form when the programs URL/location changes, maybe jank
     useEffect(() => {
-        if(params.id){
+        if(isEdit){
             //set form values for the application value     
-
             const applicationToEdit = applications.find((app)=> app.id === id);  
             reset(applicationToEdit);
         }
         else{
-            reset(initialApplication);
+            reset(defaultApplication);
         }
     }, [location]);
 
@@ -62,7 +67,6 @@ export default function ApplicationForm() {
                         />
                         {errors.company && <span className="message">company required</span>}
                     </div>
-
                     
                     <div className={` field ${errors.role ? "invalid" : ""}`}>
                         <label className="form-label" htmlFor="role"> Role </label>
@@ -74,8 +78,14 @@ export default function ApplicationForm() {
                     </div>
 
                     <div className="field">
+
                         <label className="form-label" htmlFor="status"> Status </label>
-                        <input id="status" {...register("status")} />
+                        <select className="form-label" name="status" id="status" {...register("status")}>
+                            <option value="applied">applied</option>
+                            <option value="rejected">rejected</option>
+                            <option value="offer">offer</option>
+                            <option value="interview">interview</option>
+                        </select>
                     </div>
 
                     <div className="field">
@@ -98,18 +108,19 @@ export default function ApplicationForm() {
 
                     </div>
 
-
                     <div className="field tArea">
                         <label className="form-label" htmlFor="notes"> Additional information </label>
                         <textarea id="notes" rows={4} {...register("notes")} />
                     </div>
 
                     <div className="" style={{display: "flex", gap: ".5rem"}}>
-                        <button className="btn-primary btn" type="submit" > Submit application </button>
+                        <button className="btn-primary btn" type="submit" disabled={!isDirty}>
+                            { isEdit ? `Update Application`:
+                                        `Add Application`
+                            }
+                        </button>
                         <Link className="btn " to={`/`} > cancel </Link>
-                        
                     </div>
-
                 </form>
             </div>
         </div>

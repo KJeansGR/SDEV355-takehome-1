@@ -435,7 +435,10 @@ a {
 .btn-danger:hover {
 	border-color: var(--rejected);
 }
-
+.btn:disabled{
+	opacity: 30%;
+	filter: grayscale(1);
+}
 .spacer {
 	flex: 1;
 }

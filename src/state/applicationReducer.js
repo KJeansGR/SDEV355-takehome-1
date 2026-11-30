@@ -14,7 +14,6 @@ export function applicationReducer(state, action){
         }
         case "applicationAdded":{
             const appsAdd = [...state.applications, action.formData]
-            console.log("Application added!", action.formData)
             return {
                 ...state,
                 applications: appsAdd

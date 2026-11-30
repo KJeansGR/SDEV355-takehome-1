@@ -34,3 +34,16 @@ This portion of the assignment focused on dealing with routes and using react ro
 - passing information between pages and efficiently
 - implementing a custom hook to gather application data
 - creating good user feedback for routes that dont exist
+
+# Job Application Tracker — Take-Home #4
+
+## Summary
+This portion of the assignment required that `useReducer, useForm, andn usContext` all be implemented to create a more sohesive and professional codebase for the application tracker. the reducer is used to manaage the application lists state, the useForm manages adding and editng the application forms, and the context provides the reducersdispatch access to all components wrapped by the applicationContextProvider 
+
+## What I acomplished
+- A much deeper understanding of useForm 
+- A much deeper understanding of useReducer
+- A much deeper understanding of useContext
+- familiarity with working in and refactoring a codebase.
+- refactoring code to a differnt state management system and design
+- following styling guideline with css i did not write
